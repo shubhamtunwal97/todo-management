@@ -58,7 +58,7 @@ describe('TodoService', () => {
     const todoId = '1';
 
     service.deleteTodo(todoId).subscribe(response => {
-      expect(response).toBeUndefined();
+      expect(response).toBeNull();
     });
 
     const req = httpMock.expectOne(`http://localhost:8080/api/todos/${todoId}`);

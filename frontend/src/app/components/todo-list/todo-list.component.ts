@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ViewChild, ElementRef } from '@angular/core';
 import { TodoService } from '../../services/todo.service';
 import { Todo } from '../../models/todo.model';
 
@@ -8,8 +8,11 @@ import { Todo } from '../../models/todo.model';
   styleUrls: ['./todo-list.component.scss']
 })
 export class TodoListComponent implements OnInit {
+  @ViewChild('dateInput') dateInput!: ElementRef<HTMLInputElement>;
+
   todos: Todo[] = [];
   loading = false;
+  creating = false;
   error: string | null = null;
   newTodo: Todo = { description: '', completionDate: '' };
 
@@ -42,18 +45,33 @@ export class TodoListComponent implements OnInit {
       return;
     }
 
-    this.loading = true;
     this.error = null;
+    this.creating = true;
+    const todoToCreate = { ...this.newTodo };
 
-    this.todoService.createTodo(this.newTodo).subscribe({
+    this.todoService.createTodo(todoToCreate).subscribe({
       next: (createdTodo) => {
-        this.todos.push(createdTodo);
+        console.log('Todo created successfully:', createdTodo);
+        console.log('Current todos before update:', this.todos.length);
+
+        // Add the new todo to the list immediately
+        this.todos = [...this.todos, createdTodo];
+
+        console.log('Current todos after update:', this.todos.length);
+
+        // Reset form
         this.newTodo = { description: '', completionDate: '' };
-        this.loading = false;
+
+        // Reset the date input field
+        if (this.dateInput) {
+          this.dateInput.nativeElement.value = '';
+        }
+
+        this.creating = false;
       },
       error: (error) => {
         this.error = error.message;
-        this.loading = false;
+        this.creating = false;
         console.error('Error creating todo:', error);
       }
     });
@@ -64,17 +82,21 @@ export class TodoListComponent implements OnInit {
       return;
     }
 
-    this.loading = true;
     this.error = null;
+
+    // Optimistically remove from UI immediately
+    const originalTodos = [...this.todos];
+    this.todos = this.todos.filter(todo => todo.id !== id);
 
     this.todoService.deleteTodo(id).subscribe({
       next: () => {
-        this.todos = this.todos.filter(todo => todo.id !== id);
-        this.loading = false;
+        console.log('Todo deleted successfully:', id);
+        // Todo already removed from UI, no need to update again
       },
       error: (error) => {
+        // Restore the original list if deletion fails
+        this.todos = originalTodos;
         this.error = error.message;
-        this.loading = false;
         console.error('Error deleting todo:', error);
       }
     });

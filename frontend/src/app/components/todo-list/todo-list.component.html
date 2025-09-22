@@ -43,6 +43,7 @@
                   type="date"
                   class="form-control"
                   id="completionDate"
+                  #dateInput
                   (change)="onDateChange($event)"
                   required>
               </div>
@@ -50,10 +51,10 @@
             <button
               type="submit"
               class="btn btn-primary btn-custom"
-              [disabled]="loading || !todoForm.form.valid">
-              <span class="spinner-border spinner-border-sm me-2" *ngIf="loading"></span>
-              <i class="fas fa-plus me-2" *ngIf="!loading"></i>
-              {{ loading ? 'Adding...' : 'Add TODO' }}
+              [disabled]="creating || !todoForm.form.valid">
+              <span class="spinner-border spinner-border-sm me-2" *ngIf="creating"></span>
+              <i class="fas fa-plus me-2" *ngIf="!creating"></i>
+              {{ creating ? 'Adding...' : 'Add TODO' }}
             </button>
           </form>
         </div>
