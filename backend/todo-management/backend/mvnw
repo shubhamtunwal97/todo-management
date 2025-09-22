@@ -1,0 +1,40 @@
+#!/bin/sh
+
+# Check if Maven is installed
+if command -v mvn >/dev/null 2>&1; then
+    echo "Using system Maven..."
+    exec mvn "$@"
+fi
+
+# Check if SDKMAN is available and try to install Maven
+if [ -s "$HOME/.sdkman/bin/sdkman-init.sh" ]; then
+    echo "SDKMAN detected, trying to install Maven..."
+    source "$HOME/.sdkman/bin/sdkman-init.sh"
+    sdk install maven 3.9.5
+    exec mvn "$@"
+fi
+
+# Try to install Maven via Homebrew on macOS
+if command -v brew >/dev/null 2>&1; then
+    echo "Homebrew detected, installing Maven..."
+    brew install maven
+    exec mvn "$@"
+fi
+
+echo "ERROR: Maven not found and could not be installed automatically."
+echo ""
+echo "Please install Maven manually:"
+echo ""
+echo "macOS with Homebrew:"
+echo "  brew install maven"
+echo ""
+echo "macOS with SDKMAN:"
+echo "  curl -s \"https://get.sdkman.io\" | bash"
+echo "  source \"$HOME/.sdkman/bin/sdkman-init.sh\""
+echo "  sdk install maven"
+echo ""
+echo "Manual installation:"
+echo "  1. Download from: https://maven.apache.org/download.cgi"
+echo "  2. Extract and add to PATH"
+echo ""
+exit 1

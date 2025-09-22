@@ -1,0 +1,46 @@
+.btn-custom {
+  border-radius: 50%;
+  width: 35px;
+  height: 35px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+
+  &:hover {
+    transform: scale(1.1);
+  }
+}
+
+.text-truncate {
+  max-width: 300px;
+}
+
+.badge {
+  font-size: 0.75rem;
+  white-space: nowrap;
+}
+
+h6 {
+  line-height: 1.4;
+  font-weight: 500;
+}
+
+.text-muted {
+  font-size: 0.8rem;
+}
+
+@media (max-width: 768px) {
+  .text-truncate {
+    max-width: 200px;
+  }
+
+  .badge {
+    font-size: 0.7rem;
+  }
+
+  .btn-custom {
+    width: 30px;
+    height: 30px;
+  }
+}

@@ -1,0 +1,31 @@
+<div class="d-flex justify-content-between align-items-start">
+  <div class="flex-grow-1 me-3">
+    <div class="d-flex align-items-center mb-2">
+      <h6 class="mb-0 text-truncate" [title]="todo.description">
+        {{ todo.description }}
+      </h6>
+      <span class="badge ms-2"
+            [ngClass]="{
+              'bg-danger': isOverdue(),
+              'bg-warning text-dark': isDueToday(),
+              'bg-success': !isOverdue() && !isDueToday()
+            }">
+        <i class="fas fa-calendar-alt me-1"></i>
+        {{ formatDisplayDate(todo.completionDate) }}
+      </span>
+    </div>
+    <small class="text-muted">
+      <i class="fas fa-hashtag me-1"></i>ID: {{ todo.id }}
+    </small>
+  </div>
+
+  <div class="d-flex align-items-center">
+    <button
+      type="button"
+      class="btn btn-outline-danger btn-sm btn-custom"
+      (click)="onDelete()"
+      title="Delete TODO">
+      <i class="fas fa-trash"></i>
+    </button>
+  </div>
+</div>

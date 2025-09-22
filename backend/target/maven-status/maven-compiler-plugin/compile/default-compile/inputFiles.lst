@@ -1,0 +1,9 @@
+/Users/shubhamtunwal/Documents/Fida/todo-management/backend/src/main/java/com/todo/management/model/Todo.java
+/Users/shubhamtunwal/Documents/Fida/todo-management/backend/src/main/java/com/todo/management/controller/TodoController.java
+/Users/shubhamtunwal/Documents/Fida/todo-management/backend/src/main/java/com/todo/management/kafka/TodoKafkaProducer.java
+/Users/shubhamtunwal/Documents/Fida/todo-management/backend/src/main/java/com/todo/management/TodoManagementApplication.java
+/Users/shubhamtunwal/Documents/Fida/todo-management/backend/src/main/java/com/todo/management/config/JerseyConfig.java
+/Users/shubhamtunwal/Documents/Fida/todo-management/backend/src/main/java/com/todo/management/service/TodoService.java
+/Users/shubhamtunwal/Documents/Fida/todo-management/backend/src/main/java/com/todo/management/repository/TodoRepository.java
+/Users/shubhamtunwal/Documents/Fida/todo-management/backend/src/main/java/com/todo/management/config/CorsFilter.java
+/Users/shubhamtunwal/Documents/Fida/todo-management/backend/src/main/java/com/todo/management/kafka/TodoKafkaConsumer.java

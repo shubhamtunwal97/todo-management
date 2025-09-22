@@ -1,0 +1,5 @@
+com/todo/management/repository/TodoRepositoryTest.class
+com/todo/management/kafka/TodoKafkaProducerTest.class
+com/todo/management/model/TodoTest.class
+com/todo/management/controller/TodoControllerTest.class
+com/todo/management/service/TodoServiceTest.class
